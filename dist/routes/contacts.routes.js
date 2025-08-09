@@ -1,0 +1,10 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const contacts_controller_1 = require("../controllers/contacts.controller");
+const validate_js_1 = require("../middleware/validate.js");
+const router = (0, express_1.Router)();
+router.get("/contacts", contacts_controller_1.GetContacts);
+router.post("/contacts", (0, validate_js_1.validate)(contacts_controller_1.CreateContactSchema), contacts_controller_1.CreateContact);
+router.delete("/contacts/:wa_id", (0, validate_js_1.validate)(contacts_controller_1.DeleteContactSchema), contacts_controller_1.DeleteContact);
+exports.default = router;

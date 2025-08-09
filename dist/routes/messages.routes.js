@@ -1,0 +1,10 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const validate_1 = require("../middleware/validate");
+const messages_controller_1 = require("../controllers/messages.controller");
+const router = (0, express_1.Router)();
+router.get("/chats", messages_controller_1.GetChats);
+router.get("/chats/:wa_id/messages", (0, validate_1.validate)(messages_controller_1.GetChatMessagesSchema), messages_controller_1.GetChatMessage);
+router.post("/chats/:wa_id/messages", (0, validate_1.validate)(messages_controller_1.PostMessageSchema), messages_controller_1.PostMessage);
+exports.default = router;
